@@ -72,6 +72,7 @@ func (p *perplexityProvider) chat(ctx context.Context, prompt string, opts Optio
 	
 	req.Header.Set("Authorization", "Bearer "+p.apiKey)
 	req.Header.Set("Content-Type", "application/json")
+	req.Header.Set("X-Pplx-Integration", "goai")
 	
 	client := &http.Client{Timeout: opts.Timeout}
 	resp, err := client.Do(req)
